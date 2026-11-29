@@ -1,6 +1,8 @@
 """Generates the static Escala Web pages (shared header/footer) into the repo root."""
-import sys, pathlib
+import sys, re, pathlib
 OUT = pathlib.Path(sys.argv[1])
+SITE = 'https://escalaweb.org'  # custom domain (see CNAME); pages live at the root
+PAGES = []
 
 IC = {
  'arrow': '<svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -63,6 +65,18 @@ def footer():
 WA = f'<a class="wa-float" id="wa-float" href="https://wa.me/34663625836" target="_blank" rel="noopener" tabindex="-1">{IC["chat"]}<span data-i18n="waBtn">Escríbeme por WhatsApp</span></a>'
 
 def page(fname, title_key, title_es, desc, body, wa=True):
+    if fname == '404.html':
+        seo = '<meta name="robots" content="noindex">'
+    else:
+        url = SITE + '/' + ('' if fname == 'index.html' else fname)
+        PAGES.append(url)
+        seo = (f'<link rel="canonical" href="{url}">\n'
+               f'<meta property="og:type" content="website">\n'
+               f'<meta property="og:site_name" content="Escala Web">\n'
+               f'<meta property="og:title" content="{title_es}">\n'
+               f'<meta property="og:description" content="{desc}">\n'
+               f'<meta property="og:url" content="{url}">\n'
+               f'<meta property="og:locale" content="es_ES">')
     html = f'''<!doctype html>
 <html lang="es">
 <head>
@@ -70,6 +84,7 @@ def page(fname, title_key, title_es, desc, body, wa=True):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title_es}</title>
 <meta name="description" content="{desc}">
+{seo}
 <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1012" media="(prefers-color-scheme: dark)">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -89,6 +104,9 @@ def page(fname, title_key, title_es, desc, body, wa=True):
 </body>
 </html>
 '''
+    if fname == '404.html':
+        # GitHub Pages serves 404.html at any missing path (e.g. /a/b/), so links must be root-absolute
+        html = re.sub(r'(href|src)="(?!https?:|#|/)', r'\1="/', html)
     (OUT/fname).write_text(html)
 
 def page_head(title_key, title_es, lead_key=None, lead_es='', crumb=True):
@@ -388,4 +406,7 @@ page('404.html','t404','Página no encontrada · Escala Web','Página no encontr
     {scalebar(True, False)}
     <div class="actions fade d2"><a class="btn solid" href="index.html">{IC["back"]}<span data-i18n="backHome">Volver al inicio</span></a></div>
   </div>''')
+(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in PAGES) + '</urlset>\n')
+(OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+(OUT/'CNAME').write_text(SITE.split('//')[1] + '\n')
 print('ok')
