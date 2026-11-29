@@ -11,7 +11,6 @@ IC = {
  'chat': '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.8z"/></svg>',
  'check': '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
  'pin': '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
- 'flip': '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.4 6.4L3 16M3 21v-5h5"/></svg>',
  's1': '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 13h6M7 16h4"/></svg>',
  's2': '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 11.5h6"/><rect x="9" y="15" width="6" height="2.5" rx="1.25"/></svg>',
  's3': '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
@@ -263,21 +262,6 @@ page('servicios.html','tServ','Servicios · Escala Web','Webs corporativas, land
 page('sobre-mi.html','tAbout','Sobre mí · Escala Web','Facundo Di Lorenzo: diseño web con inteligencia artificial desde Málaga, en español, inglés e italiano.', f'''
 {page_head('aboutTitle','Comercio internacional e inteligencia artificial','aboutLead','Diseño webs desde Málaga para empresas de aquí y de fuera.')}
   <div class="wrap about-grid">
-    <div class="flip-slot" data-rv>
-      <button type="button" class="flip" id="flip-card" aria-pressed="false" data-i18n-label="flipLabel" aria-label="Girar la tarjeta para ver más sobre Facundo">
-        <span class="flip-inner">
-          <span class="flip-face flip-front">
-            {PHOTO}>
-            <span class="flip-hint">{IC["flip"].replace('class="ico"','class="ico"')}<span data-i18n="flipHint">Pasa el cursor o toca para girar</span></span>
-          </span>
-          <span class="flip-face flip-back">
-            <span class="flip-name">Facundo Di Lorenzo</span>
-            <span class="flip-text" data-i18n="flipText">Soy Facundo Di Lorenzo y tengo 19 años. Soy graduado en Bachillerato de Letras y actualmente estudio Comercio Internacional y curso un máster de Inteligencia Artificial y sus skills.</span>
-            <span class="flip-ask" data-i18n="flipAsk">Si necesitas algo más, pregúntame.</span>
-          </span>
-        </span>
-      </button>
-    </div>
     <div class="about-body">
       <div class="prose" data-rv><h2 data-i18n="bioTitle">Quién soy</h2><p data-i18n="bio1">Soy Facundo Di Lorenzo, tengo 19 años y vivo en Málaga. Me gradué en Bachillerato de Letras y ahora estudio Comercio Internacional mientras curso un máster de Inteligencia Artificial y sus skills.</p></div>
       <div class="prose" data-rv><h2 data-i18n="whyTitle">Por qué trabajo con inteligencia artificial</h2><p data-i18n="why1">Uso la inteligencia artificial para diseñar y construir webs más rápido, sin renunciar al cuidado. Así tu web puede estar lista en unos 2 días, y cada detalle lo reviso yo.</p></div>

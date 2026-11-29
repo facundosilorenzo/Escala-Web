@@ -57,9 +57,6 @@ es:{
 
   /* about page */
   aboutLead:"Diseño webs desde Málaga para empresas de aquí y de fuera.",
-  flipHint:"Pasa el cursor o toca para girar",
-  flipText:"Soy Facundo Di Lorenzo y tengo 19 años. Soy graduado en Bachillerato de Letras y actualmente estudio Comercio Internacional y curso un máster de Inteligencia Artificial y sus skills.",
-  flipAsk:"Si necesitas algo más, pregúntame.", flipLabel:"Girar la tarjeta para ver más sobre Facundo",
   bioTitle:"Quién soy",
   bio1:"Soy Facundo Di Lorenzo, tengo 19 años y vivo en Málaga. Me gradué en Bachillerato de Letras y ahora estudio Comercio Internacional mientras curso un máster de Inteligencia Artificial y sus skills.",
   whyTitle:"Por qué trabajo con inteligencia artificial",
@@ -145,9 +142,6 @@ en:{
   st5t:"I publish it", st5d:"I take care of the domain and of launching the website.",
 
   aboutLead:"I design websites from Málaga for businesses here and abroad.",
-  flipHint:"Hover or tap to flip",
-  flipText:"I'm Facundo Di Lorenzo and I'm 19. I finished my Baccalaureate in Humanities, and I'm now studying International Trade and doing a master's in Artificial Intelligence and its skills.",
-  flipAsk:"If you need anything else, just ask me.", flipLabel:"Flip the card to learn more about Facundo",
   bioTitle:"Who I am",
   bio1:"I'm Facundo Di Lorenzo, I'm 19 and I live in Málaga. I finished my Baccalaureate in Humanities and I'm now studying International Trade while doing a master's in Artificial Intelligence and its skills.",
   whyTitle:"Why I work with artificial intelligence",
@@ -230,9 +224,6 @@ it:{
   st5t:"Lo pubblico", st5d:"Mi occupo del dominio e della pubblicazione del sito.",
 
   aboutLead:"Progetto siti web da Málaga per aziende di qui e di altri paesi.",
-  flipHint:"Passa il cursore o tocca per girare",
-  flipText:"Sono Facundo Di Lorenzo e ho 19 anni. Mi sono diplomato al liceo umanistico e ora studio Commercio Internazionale e frequento un master in Intelligenza Artificiale e le sue skills.",
-  flipAsk:"Se ti serve altro, chiedimi pure.", flipLabel:"Gira la scheda per saperne di più su Facundo",
   bioTitle:"Chi sono",
   bio1:"Sono Facundo Di Lorenzo, ho 19 anni e vivo a Málaga. Mi sono diplomato al liceo umanistico e ora studio Commercio Internazionale mentre frequento un master in Intelligenza Artificiale e le sue skills.",
   whyTitle:"Perché lavoro con l'intelligenza artificiale",

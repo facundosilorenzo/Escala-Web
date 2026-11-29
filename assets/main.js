@@ -59,9 +59,6 @@ if (menuBtn){
 const onScroll = () => header && header.toggleAttribute('data-scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-/* ── flip card (tap / keyboard) ── */
-const flip = $('#flip-card');
-if (flip) flip.addEventListener('click', () => flip.setAttribute('aria-pressed', String(flip.getAttribute('aria-pressed') !== 'true')));
 
 /* ── copy buttons: icon morph + label swap ── */
 $$('.copy').forEach(b => {
