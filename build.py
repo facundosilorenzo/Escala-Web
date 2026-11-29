@@ -141,8 +141,6 @@ def faq_list(items, rv=True):
 def services_list():
     return '<ul class="services">' + ''.join(f'<li class="service" data-rv>{IC[k]}<h3 data-i18n="{k}t">{n}</h3><p data-i18n="{k}d">{d}</p></li>' for k,n,d in SERV) + '</ul>'
 
-PHOTO = '<img src="assets/facundo.webp" alt="Facundo Di Lorenzo" width="560" height="700"'
-
 # ───────── index ─────────
 page('index.html','tHome','Escala Web · Diseño web en Málaga','Escala Web: páginas web profesionales en Málaga y a distancia, en español, inglés e italiano.', f'''
   <div class="wrap hero" id="inicio">
@@ -179,12 +177,9 @@ page('index.html','tHome','Escala Web · Diseño web en Málaga','Escala Web: p�
       <p class="sec-label" data-i18n="aboutEyebrow">Sobre mí</p>
       <h2 data-i18n="aboutTitle" data-rv>Comercio internacional e inteligencia artificial</h2>
       <div class="sec-content">
-        <div class="teaser">
-          <div class="portrait" data-rv>{PHOTO} loading="lazy"></div>
-          <div class="teaser-body">
+        <div class="teaser-body">
             <p data-i18n="aboutTeaser" data-rv>Soy Facundo Di Lorenzo, tengo 19 años y diseño webs desde Málaga para empresas de aquí y de fuera, en español, inglés e italiano.</p>
             <a class="more" href="sobre-mi.html" data-rv><span data-i18n="meetMe">Conóceme</span>{IC["arrow"]}</a>
-          </div>
         </div>
       </div>
     </div>
