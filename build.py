@@ -1,8 +1,15 @@
 """Generates the static Escala Web pages (shared header/footer) into the repo root."""
-import sys, re, pathlib
+import sys, re, json, pathlib
 OUT = pathlib.Path(sys.argv[1])
 SITE = 'https://escalaweb.org'  # custom domain (see CNAME); pages live at the root
 PAGES = []
+# structured data for Google: site name + logo (shown next to search results and in the knowledge panel)
+LD = {'@context': 'https://schema.org', '@graph': [
+  {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Escala Web', 'inLanguage': ['es', 'en', 'it'], 'publisher': {'@id': SITE + '/#org'}},
+  {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Escala Web', 'url': SITE + '/', 'logo': SITE + '/assets/icons/icon-512.png',
+   'image': SITE + '/og-image.png', 'founder': {'@type': 'Person', 'name': 'Facundo Di Lorenzo'},
+   'areaServed': 'Málaga, España', 'telephone': '+34663625836', 'email': 'dilorenzo.facundo19@gmail.com'},
+]}
 
 IC = {
  'arrow': '<svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -75,7 +82,14 @@ def page(fname, title_key, title_es, desc, body, wa=True):
                f'<meta property="og:title" content="{title_es}">\n'
                f'<meta property="og:description" content="{desc}">\n'
                f'<meta property="og:url" content="{url}">\n'
-               f'<meta property="og:locale" content="es_ES">')
+               f'<meta property="og:locale" content="es_ES">\n'
+               f'<meta property="og:image" content="{SITE}/og-image.png">\n'
+               f'<meta property="og:image:width" content="1200">\n'
+               f'<meta property="og:image:height" content="630">\n'
+               f'<meta property="og:image:alt" content="Escala Web: tu web profesional, sin complicaciones.">\n'
+               f'<meta name="twitter:card" content="summary_large_image">')
+        if fname == 'index.html':
+            seo += '\n<script type="application/ld+json">' + json.dumps(LD, ensure_ascii=False) + '</script>'
     html = f'''<!doctype html>
 <html lang="es">
 <head>
@@ -87,6 +101,10 @@ def page(fname, title_key, title_es, desc, body, wa=True):
 <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1012" media="(prefers-color-scheme: dark)">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
 <script>document.documentElement.classList.add('js')</script>
