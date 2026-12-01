@@ -55,12 +55,20 @@ body::after{content:"";position:fixed;inset:-50%;z-index:150;pointer-events:none
 .js.loading .loader{display:flex;position:fixed;inset:0;z-index:300;background:var(--bg);flex-direction:column;justify-content:space-between;padding:var(--gut);cursor:pointer}
 .loader.out{clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease-in-out)}
 .ld-top,.ld-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
-.ld-mark{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:flex-end;gap:10px;height:96px}
-.ld-mark i{width:30px;background:var(--fg);border-radius:3px;transform-origin:bottom;transform:scaleY(0);animation:barUp .7s var(--ease-expo) forwards}
-.ld-mark i:nth-child(1){height:36%;animation-delay:.05s}
-.ld-mark i:nth-child(2){height:68%;animation-delay:.17s}
-.ld-mark i:nth-child(3){height:100%;animation-delay:.29s}
-@keyframes barUp{to{transform:scaleY(1)}}
+.ld-mark{position:absolute;left:50%;top:50%;translate:-50% -50%;width:150px;height:150px}
+.ld-sq{position:absolute;inset:0;border-radius:33px;background:linear-gradient(150deg,#2A50EC,#1B3FD0 55%,#16349F);transform:scale(.4);opacity:0;transition:transform .7s var(--ease-expo),opacity .35s var(--ease-out)}
+.ld-bars{position:absolute;left:15.6%;right:15.6%;bottom:25%;top:25%;display:flex;align-items:flex-end;gap:6.25%}
+.ld-bars i{position:relative;flex:1;border-radius:4px;background:rgb(238 234 225 / .1);overflow:hidden}
+.ld-bars i:nth-child(1){height:37.5%}.ld-bars i:nth-child(2){height:68.75%}.ld-bars i:nth-child(3){height:100%}
+.ld-bars i b{position:absolute;inset:0;background:var(--fg);transform-origin:bottom;transform:scaleY(var(--p,0))}
+.loader.done .ld-sq{transform:scale(1);opacity:1}
+.loader.done .ld-bars i{background:transparent;overflow:visible}
+.loader.done .ld-bars i b{background:#F3F0E8;border-radius:4px;animation:hop .6s var(--ease-out) both}
+.loader.done .ld-bars i:nth-child(2) b{animation-delay:.06s}.loader.done .ld-bars i:nth-child(3) b{animation-delay:.12s}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-12%)}100%{transform:translateY(0)}}
+.ld-line{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--cobalt);transform-origin:left;transform:scaleX(var(--p,0))}
+.ld-word{position:absolute;left:50%;top:calc(50% + 100px);translate:-50% 0;font-weight:600;letter-spacing:-.02em;font-size:18px;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease-out) .1s,transform .5s var(--ease-out) .1s;white-space:nowrap}
+.loader.done .ld-word{opacity:1;transform:none}
 .ld-pct{font-size:clamp(64px,14vw,180px);font-weight:600;letter-spacing:-.05em;line-height:.8;font-variant-numeric:tabular-nums;font-stretch:90%}
 .ld-skip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 
@@ -281,14 +289,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
 @media (hover:hover){.f-row a:hover{color:var(--fg)}}
 .f-links{display:flex;flex-wrap:wrap;gap:12px 24px}
 </style>
-<script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('ew-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('loading')}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('loading')}catch(e){}</script>
 </head>
 <body data-title="tHome">
 <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
 
 <div class="loader" id="loader" aria-hidden="true">
   <div class="ld-top"><span class="mono">Escala Web</span><span class="ld-skip" data-i18n="ldSkip">Toca para entrar</span></div>
-  <div class="ld-mark"><i></i><i></i><i></i></div>
+  <div class="ld-mark"><div class="ld-sq"></div><div class="ld-bars"><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
+  <p class="ld-word">Escala Web</p>
+  <div class="ld-line" id="ldline"></div>
   <div class="ld-bot"><span class="mono" data-i18n="ldTags">Diseño · Desarrollo · Publicación</span><span class="ld-pct"><span id="pct">0</span>%</span></div>
 </div>
 
@@ -593,24 +603,29 @@ let saved = null; try{ saved = localStorage.getItem('lang') }catch(e){}
 applyLang(T[saved] ? saved : 'es');
 
 if (root.classList.contains('loading')){
-  const ld = $('#loader'), pct = $('#pct'), t0 = performance.now(), D = 1100;
+  const ld = $('#loader'), pct = $('#pct'), line = $('#ldline'), bars = $$('.ld-bars b'), t0 = performance.now(), D = 2600;
   let done = false;
-  const finish = ()=>{
+  /* uneven pace so it reads like real loading: quick start, a pause, then a run to 100 */
+  const pace = p => p < .35 ? (p/.35)*.42 : p < .55 ? .42 + ((p-.35)/.2)*.08 : .5 + (1-Math.pow(1-(p-.55)/.45,2))*.5;
+  const paint = v => {
+    pct.textContent = String(Math.round(v*100));
+    line.style.setProperty('--p', v);
+    bars.forEach((b,i)=>b.style.setProperty('--p', Math.min(1, Math.max(0, (v - i/3) * 3))));
+  };
+  const leave = ()=>{ ld.classList.add('out'); setTimeout(start, 260); setTimeout(()=>root.classList.remove('loading'), 850); };
+  const finish = (skip)=>{
     if (done) return; done = true;
-    try{ sessionStorage.setItem('ew-seen','1') }catch(e){}
-    pct.textContent = '100';
-    ld.classList.add('out');
-    setTimeout(()=>{ start(); }, 260);
-    setTimeout(()=>{ root.classList.remove('loading'); }, 850);
+    paint(1); ld.classList.add('done');
+    setTimeout(leave, skip === true ? 150 : 1000);
   };
   (function f(t){
     if (done) return;
-    const p = Math.min(1,(t-t0)/D), e = 1 - Math.pow(1-p, 3);
-    pct.textContent = String(Math.round(e*100));
-    if (p < 1) requestAnimationFrame(f); else setTimeout(finish, 120);
+    const p = Math.min(1,(t-t0)/D);
+    paint(pace(p));
+    if (p < 1) requestAnimationFrame(f); else finish();
   })(t0);
-  ld.addEventListener('click', finish);
-  addEventListener('keydown', finish, {once:true});
+  ld.addEventListener('click', ()=>finish(true));
+  addEventListener('keydown', ()=>finish(true), {once:true});
 } else {
   start();
 }
