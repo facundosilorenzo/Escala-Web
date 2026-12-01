@@ -118,17 +118,6 @@ if ('IntersectionObserver' in window){
   rvTargets.forEach(el => rv.observe(el));
 } else rvTargets.forEach(el => el.classList.add('in'));
 
-/* ── floating WhatsApp on phones: after the first screen, hidden near a real contact block ── */
-const wa = $('#wa-float');
-if (wa && 'IntersectionObserver' in window){
-  let past = false, near = false;
-  const sync = () => { const show = past && !near; wa.toggleAttribute('data-show', show); wa.tabIndex = show ? 0 : -1; };
-  const first = $('main > :first-child');
-  if (first) new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; sync(); }).observe(first);
-  const blocks = $$('[data-wa-hide]');
-  const seen = new Set();
-  if (blocks.length) { const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); near = seen.size > 0; sync(); }, {rootMargin:'0px 0px -20% 0px'}); blocks.forEach(b => io.observe(b)); }
-}
 
 /* ── start ── */
 let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
