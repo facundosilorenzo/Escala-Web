@@ -124,6 +124,9 @@ html:not(.js) .fade{opacity:1;transform:none}
 html:not(.js) .ln-in{transform:none}
 
 /* 3D logo */
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s var(--ease-out)}
+.stage.gl #gl{opacity:1}
+.stage.gl .stage-scale{visibility:hidden}
 .stage{position:relative;justify-self:center;width:min(78vw,440px);aspect-ratio:1;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;perspective:1100px}
 .stage.drag{cursor:grabbing}
 .obj{position:relative;width:240px;height:240px;transform-style:preserve-3d;will-change:transform}
@@ -346,6 +349,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
       </div>
       <div class="stage fade d3" id="stage" aria-label="Logotipo de Escala Web en 3D" role="img">
         <div class="shadow"></div>
+        <canvas id="gl" aria-hidden="true"></canvas>
         <div class="stage-scale">
           <div class="obj" id="obj">
             <div class="plate" style="--z:14;background:#0F2580"></div>
@@ -572,6 +576,63 @@ addEventListener('resize', onScroll);
 
 /* 3D logo: drag to rotate, with momentum; a slow idle sway when untouched */
 const stage = $('#stage'), obj = $('#obj');
+/* real 3D logo (three.js): rounded plate and rounded bars with soft light.
+   Loaded after the page; until then (or without WebGL) the CSS version shows. */
+let gl = null;
+function roundedRect(T, x, y, w, h, r){
+  const sh = new T.Shape();
+  sh.moveTo(x + r, y); sh.lineTo(x + w - r, y); sh.quadraticCurveTo(x + w, y, x + w, y + r);
+  sh.lineTo(x + w, y + h - r); sh.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  sh.lineTo(x + r, y + h); sh.quadraticCurveTo(x, y + h, x, y + h - r);
+  sh.lineTo(x, y + r); sh.quadraticCurveTo(x, y, x + r, y);
+  return sh;
+}
+function initGL(){
+  const T = window.THREE; if (!T) return;
+  const canvas = $('#gl');
+  let renderer;
+  try { renderer = new T.WebGLRenderer({canvas, antialias:true, alpha:true}); } catch(e){ return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  if ('outputEncoding' in renderer) renderer.outputEncoding = T.sRGBEncoding;
+  const scene = new T.Scene();
+  const cam = new T.PerspectiveCamera(30, 1, 0.1, 100); cam.position.set(0, 0, 13.5);
+  scene.add(new T.HemisphereLight(0xffffff, 0x0a1030, 0.6));
+  const key = new T.DirectionalLight(0xffffff, 0.85); key.position.set(-4, 6, 8); scene.add(key);
+  const fill = new T.DirectionalLight(0xbfd0ff, 0.35); fill.position.set(6, -2, 5); scene.add(fill);
+  const rim = new T.DirectionalLight(0x6f86ff, 0.8); rim.position.set(0, 3, -8); scene.add(rim);
+  const group = new T.Group(), inner = new T.Group(); group.add(inner); scene.add(group);
+  /* plate: the app-icon square, 4 x 4 units (64 px / 16), corner radius from the favicon */
+  const plateDepth = 0.32, pb = 0.09;
+  const plateGeo = new T.ExtrudeGeometry(roundedRect(T, -2, -2, 4, 4, 0.875), {depth: plateDepth, bevelEnabled:true, bevelThickness:pb, bevelSize:pb, bevelSegments:6, curveSegments:24});
+  const lin = h => { const c = new T.Color(h); return c.convertSRGBToLinear ? c.convertSRGBToLinear() : c; };
+  const plateMat = new T.MeshStandardMaterial({color:lin(0x1B3FD0), roughness:0.38, metalness:0.1});
+  const plate = new T.Mesh(plateGeo, plateMat); plate.position.z = -plateDepth - pb; inner.add(plate);
+  /* bars: same positions as the favicon, extruded forward with rounded edges */
+  const barMat = new T.MeshStandardMaterial({color:lin(0xE9E5DB), roughness:0.5, metalness:0.0});
+  const bb = 0.07, depth = 0.5;
+  [[10,36,12],[26,26,22],[42,16,32]].forEach(([x,y,h])=>{
+    const X = -2 + x/16, W = 12/16, H = h/16, Y = 2 - (y + h)/16;
+    const g = new T.ExtrudeGeometry(roundedRect(T, X + bb, Y + bb, W - 2*bb, H - 2*bb, 0.16), {depth, bevelEnabled:true, bevelThickness:bb, bevelSize:bb, bevelSegments:6, curveSegments:16});
+    const m = new T.Mesh(g, barMat); m.position.z = bb; inner.add(m);
+    /* the same mark on the back, so it reads the right way round from behind */
+    const k = new T.Mesh(g, barMat); k.rotation.y = Math.PI; k.position.z = -(plateDepth + 2*pb) - bb; inner.add(k);
+  });
+  inner.position.z = (plateDepth + 2*pb) / 2 - 0.25;
+  function size(){
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  }
+  size(); addEventListener('resize', size);
+  const D = Math.PI / 180;
+  gl = (rx, ry, sc) => { group.rotation.set(-rx * D, ry * D, 0); group.scale.setScalar(sc); renderer.render(scene, cam); };
+  gl(rx, ry, 1);
+  stage.classList.add('gl');
+}
+(function(){
+  const sc = document.createElement('script');
+  sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  sc.async = true; sc.onload = initGL; document.head.appendChild(sc);
+})();
 let ry = -28, rx = -12, vy = 0, vx = 0, dragging = false, lx = 0, ly = 0, idleT = 0, lastUser = -1e9, intro = RM ? 1 : 0;
 function frame(t){
   if (!dragging){
@@ -585,7 +646,8 @@ function frame(t){
   rx = Math.max(-40, Math.min(40, rx));
   if (intro < 1) intro = Math.min(1, intro + 0.012);
   const e = 1 - Math.pow(1 - intro, 4);
-  obj.style.transform = `rotateX(${rx}deg) rotateY(${ry - (1-e)*120}deg) scale(${0.85 + 0.15*e})`;
+  if (gl) gl(rx, ry - (1-e)*120, 0.85 + 0.15*e);
+  else obj.style.transform = `rotateX(${rx}deg) rotateY(${ry - (1-e)*120}deg) scale(${0.85 + 0.15*e})`;
   requestAnimationFrame(frame);
 }
 stage.addEventListener('pointerdown', e=>{ dragging = true; lx = e.clientX; ly = e.clientY; vx = vy = 0; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
