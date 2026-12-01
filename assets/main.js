@@ -17,16 +17,51 @@ function applyLang(l){
   syncMenuLabel();
   try { localStorage.setItem('lang', l); } catch (e) {}
 }
-function setLang(l){
-  if (!T[l] || l === current) return;
-  const parts = $$('main, footer.site, nav.main .links, .menu-panel, #wa-float');
-  if (reduceMotion.matches || !parts[0] || !parts[0].animate) { applyLang(l); return; }
-  // quick crossfade so the swap reads as one change, not a flicker
-  const out = parts.map(p => p.animate([{opacity:1},{opacity:0}], {duration:120, easing:'ease-out', fill:'forwards'}));
-  out[0].finished.then(() => {
-    applyLang(l);
-    parts.forEach((p,i) => { out[i].cancel(); p.animate([{opacity:0, filter:'blur(2px)'},{opacity:1, filter:'blur(0)'}], {duration:240, easing:'cubic-bezier(0.23,1,0.32,1)'}); });
+/* language switch: letters on screen dissolve one by one, then the new language writes itself in */
+let switching = false;
+function onScreen(el){
+  const r = el.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && !el.closest('.menu-panel');
+}
+function letters(el){
+  const words = el.textContent.split(/(\s+)/), out = [];
+  el.textContent = '';
+  words.forEach(w => {
+    if (!w) return;
+    if (/^\s+$/.test(w)) { el.appendChild(document.createTextNode(w)); return; }
+    const wrap = document.createElement('span'); wrap.style.whiteSpace = 'nowrap';
+    for (const c of w) { const s = document.createElement('span'); s.textContent = c; s.style.display = 'inline-block'; wrap.appendChild(s); out.push(s); }
+    el.appendChild(wrap);
   });
+  return out;
+}
+function dissolve(els, dir){
+  const anims = [];
+  els.forEach((el, k) => {
+    const ls = letters(el), step = Math.min(14, 260 / Math.max(ls.length, 1));
+    ls.forEach((s, i) => {
+      const kf = dir === 'out'
+        ? [{opacity:1, filter:'blur(0)', transform:'translateY(0)'}, {opacity:0, filter:'blur(6px)', transform:'translateY(-0.18em)'}]
+        : [{opacity:0, filter:'blur(6px)', transform:'translateY(0.22em)'}, {opacity:1, filter:'blur(0)', transform:'translateY(0)'}];
+      anims.push(s.animate(kf, {duration: dir === 'out' ? 220 : 420, delay: i*step + k*12, easing: dir === 'out' ? 'ease-in' : 'cubic-bezier(0.23,1,0.32,1)', fill:'both'}).finished);
+    });
+  });
+  return Promise.all(anims);
+}
+function setLang(l){
+  if (!T[l] || l === current || switching) return;
+  if (reduceMotion.matches || !document.body.animate) { applyLang(l); return; }
+  switching = true;
+  const vis = $$('[data-i18n]').filter(onScreen);
+  const blocks = $$('[data-lang-block]:not([hidden])').filter(onScreen);
+  blocks.forEach(b => b.animate([{opacity:1},{opacity:0}], {duration:200, fill:'forwards'}));
+  dissolve(vis, 'out').then(() => {
+    applyLang(l);
+    $$('[data-lang-block]').forEach(b => { b.getAnimations().forEach(a => a.cancel()); });
+    $$('[data-lang-block]:not([hidden])').forEach(b => b.animate([{opacity:0},{opacity:1}], {duration:500, easing:'ease-out'}));
+    const now = vis.filter(el => el.textContent.trim());
+    return dissolve(now, 'in').then(() => now.forEach(el => { const v = T[current][el.dataset.i18n]; if (v) el.textContent = v; }));
+  }).finally(() => { switching = false; });
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
