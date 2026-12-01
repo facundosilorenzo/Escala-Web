@@ -607,10 +607,12 @@ function lightWords(){
 function setBig(i){
   if (i===curStep) return;
   const dir = i > curStep; curStep = i;
-  const old = big.querySelector('span'), nu = document.createElement('span');
+  /* fast scrolling can fire this again mid-transition: the numeral on screen is always
+     the newest span, and every older one is sent out (and removed) so they never stack */
+  const olds = [...big.querySelectorAll('span')], nu = document.createElement('span');
   nu.textContent = ROMAN[i]; nu.className = dir ? 'down' : 'up'; big.appendChild(nu);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{ nu.className=''; old.className = dir ? 'up' : 'down'; }));
-  setTimeout(()=>old.remove(), 700);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ if (nu.isConnected) nu.className=''; olds.forEach(o=>{ o.className = dir ? 'up' : 'down'; }); }));
+  setTimeout(()=>olds.forEach(o=>o.remove()), 700);
 }
 function onScroll(){
   header.classList.toggle('solid', scrollY > 40);
