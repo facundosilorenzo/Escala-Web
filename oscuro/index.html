@@ -282,6 +282,10 @@ h2 .it{color:var(--muted);display:block}
 .c-list a .v{position:relative}
 .c-list a .v::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease-expo)}
 @media (hover:hover){.c-list a:hover .v::after{transform:scaleX(1);transform-origin:left}}
+.v-ig{display:inline-flex;align-items:center;gap:12px}
+.ig{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;transition:transform .45s var(--ease-expo),color .3s}
+.ig .igdot{fill:currentColor;stroke:none}
+@media (hover:hover){.c-list a:hover .ig{transform:rotate(-8deg) scale(1.08);color:#E1306C}}
 @media (min-width:900px){.c-grid{grid-template-columns:1fr 1.25fr;gap:8vw}}
 footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom))}
 .f-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
@@ -442,6 +446,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
         <div class="c-list" data-rv>
           <a href="https://wa.me/34663625836" target="_blank" rel="noopener"><span class="mono" data-i18n="cPhone">Teléfono y WhatsApp</span><span class="v">+34 663 625 836</span></a>
           <a href="mailto:dilorenzo.facundo19@gmail.com"><span class="mono" data-i18n="cMail">Email</span><span class="v">dilorenzo.facundo19@gmail.com</span></a>
+          <a href="https://www.instagram.com/escalaweboficial/" target="_blank" rel="noopener" aria-label="Instagram: @escalaweboficial"><span class="mono">Instagram</span><span class="v-ig"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="igdot"/></svg><span class="v">@escalaweboficial</span></span></a>
           <a href="https://escalaweb.org/contacto.html"><span class="mono">Málaga</span><span class="v" data-i18n="place">En Málaga y también a distancia</span></a>
         </div>
       </div>
@@ -449,7 +454,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
     <footer>
       <div class="wrap f-row mono">
         <span>© 2026 Escala Web · Facundo Di Lorenzo</span>
-        <span class="f-links"><a href="https://escalaweb.org/aviso-legal.html" data-i18n="legalNotice">Aviso legal</a><a href="https://escalaweb.org/privacidad.html" data-i18n="privacy">Política de privacidad</a><a href="#top" data-i18n="toTop">Volver arriba</a></span>
+        <span class="f-links"><a href="https://escalaweb.org/aviso-legal.html" data-i18n="legalNotice">Aviso legal</a><a href="https://escalaweb.org/privacidad.html" data-i18n="privacy">Política de privacidad</a><a href="https://www.instagram.com/escalaweboficial/" target="_blank" rel="noopener">Instagram</a><a href="#top" data-i18n="toTop">Volver arriba</a></span>
       </div>
     </footer>
   </section>
