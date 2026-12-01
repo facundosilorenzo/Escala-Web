@@ -40,7 +40,7 @@ def header(cur):
     return f'''<a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="name" href="index.html"{' aria-current="page"' if cur=='index.html' else ''}><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Escala Web</a>
+    <a class="name" href="index.html"{' aria-current="page"' if cur=='index.html' else ''}><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1B3FD0"/><g fill="#F3F0E8"><rect x="10" y="36" width="12" height="12" rx="2"/><rect x="26" y="26" width="12" height="22" rx="2"/><rect x="42" y="16" width="12" height="32" rx="2"/></g></svg>Escala Web</a>
     <nav class="main" aria-label="Principal">
       <div class="links">{links}</div>
       <div class="lang" role="group" aria-label="Idioma / Language / Lingua">
@@ -70,7 +70,7 @@ def footer():
 
 WA = f'<a class="wa-float" id="wa-float" href="https://wa.me/34663625836" target="_blank" rel="noopener" tabindex="-1">{IC["chat"]}<span data-i18n="waBtn">Escríbeme por WhatsApp</span></a>'
 
-def page(fname, title_key, title_es, desc, body, wa=True):
+def seo_tags(fname, title_es, desc):
     if fname == '404.html':
         seo = '<meta name="robots" content="noindex">'
     else:
@@ -90,6 +90,10 @@ def page(fname, title_key, title_es, desc, body, wa=True):
                f'<meta name="twitter:card" content="summary_large_image">')
         if fname == 'index.html':
             seo += '\n<script type="application/ld+json">' + json.dumps(LD, ensure_ascii=False) + '</script>'
+    return seo
+
+def page(fname, title_key, title_es, desc, body, wa=True):
+    seo = seo_tags(fname, title_es, desc)
     html = f'''<!doctype html>
 <html lang="es">
 <head>
@@ -98,8 +102,7 @@ def page(fname, title_key, title_es, desc, body, wa=True):
 <title>{title_es}</title>
 <meta name="description" content="{desc}">
 {seo}
-<meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1012" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#050505">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -160,70 +163,19 @@ def services_list():
     return '<ul class="services">' + ''.join(f'<li class="service" data-rv>{IC[k]}<h3 data-i18n="{k}t">{n}</h3><p data-i18n="{k}d">{d}</p></li>' for k,n,d in SERV) + '</ul>'
 
 # ───────── index ─────────
-page('index.html','tHome','Escala Web · Diseño web en Málaga','Escala Web: páginas web profesionales en Málaga y a distancia, en español, inglés e italiano.', f'''
-  <div class="wrap hero" id="inicio">
-    <h1><span class="ln"><span class="ln-in" data-i18n="heroA">Tu web profesional,</span></span><span class="ln ln-serif"><span class="ln-in" data-i18n="heroB">sin complicaciones.</span></span></h1>
-    <div class="hero-foot">
-      <div>
-        <p class="hero-sub fade d1" data-i18n="heroSub">Páginas web profesionales creadas con inteligencia artificial.</p>
-        <div class="actions fade d2">
-          <a class="btn solid" href="contacto.html"><span data-i18n="ctaTalk">Hablemos de tu proyecto</span>{IC["arrow"]}</a>
-          <a class="btn ghost" href="#servicios"><span data-i18n="ctaServices">Ver servicios</span>{IC["down"]}</a>
-        </div>
-      </div>
-      <div class="hero-meta">
-        {scalebar()}
-        <p class="fade d3"><span data-i18n="heroEyebrow">Diseño web</span> · Málaga, España · ES / EN / IT</p>
-      </div>
-    </div>
-  </div>
-
-  <section id="servicios" class="ruled">
-    <div class="wrap section">
-      <p class="sec-label" data-i18n="servEyebrow">Servicios</p>
-      <h2 data-i18n="servTitle" data-rv>Lo que puedo hacer por tu empresa</h2>
-      <div class="sec-content">
-        {services_list()}
-        <p class="note" data-rv>{IC["chat"]}<span data-i18n="servNote">Cada proyecto es distinto. Escríbeme y consúltame lo que necesites.</span></p>
-        <a class="more" href="servicios.html" data-rv><span data-i18n="seeServices">Ver los servicios en detalle</span>{IC["arrow"]}</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="sobre-mi" class="ruled">
-    <div class="wrap section">
-      <p class="sec-label" data-i18n="aboutEyebrow">Sobre mí</p>
-      <h2 data-i18n="aboutTitle" data-rv>Comercio internacional e inteligencia artificial</h2>
-      <div class="sec-content">
-        <div class="teaser-body">
-            <p data-i18n="aboutTeaser" data-rv>Soy Facundo Di Lorenzo, tengo 19 años y diseño webs desde Málaga para empresas de aquí y de fuera, en español, inglés e italiano.</p>
-            <a class="more" href="sobre-mi.html" data-rv><span data-i18n="meetMe">Conóceme</span>{IC["arrow"]}</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="preguntas" class="ruled">
-    <div class="wrap section">
-      <p class="sec-label" data-i18n="faqEyebrow">Preguntas frecuentes</p>
-      <h2 data-i18n="faqTitle" data-rv>Lo que suelen preguntarme</h2>
-      <div class="sec-content">
-        {faq_list([FAQ[0], FAQ[1], FAQ[3]])}
-        <a class="more" href="preguntas-frecuentes.html" data-rv><span data-i18n="seeFaq">Ver todas las preguntas</span>{IC["arrow"]}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="project-slide opens" data-wa-hide>
-    <div class="wrap slide">
-      <h2 data-i18n="contTitle" data-rv>Hablemos de tu proyecto</h2>
-      <p class="slide-intro" data-i18n="panelIntro" data-rv>Escríbeme, cuéntame qué necesitas y lo vemos juntos.</p>
-      <div class="actions" data-rv>
-        <a class="btn light" href="contacto.html"><span data-i18n="toContact">Ver mis datos de contacto</span>{IC["arrow"]}</a>
-        <a class="btn outline-light" href="https://wa.me/34663625836" target="_blank" rel="noopener">{IC["chat"]}<span data-i18n="waBtn">Escríbeme por WhatsApp</span></a>
-      </div>
-    </div>
-  </section>''')
+# ───────── index: the dark home lives in src/home.html (own CSS + JS inline) ─────────
+def home():
+    src = (pathlib.Path(__file__).parent / 'src' / 'home.html').read_text()
+    css = (pathlib.Path(__file__).parent / 'assets' / 'styles.css').read_text()
+    faces = '\n'.join(l.replace('url(fonts/', 'url(assets/fonts/') for l in css.splitlines() if l.startswith('@font-face'))
+    title = 'Escala Web · Diseño web en Málaga'
+    desc = 'Escala Web: páginas web profesionales en Málaga y a distancia, en español, inglés e italiano.'
+    html = (src.replace('<!--SEO-->', seo_tags('index.html', title, desc))
+               .replace('<!--FAVICON-->', '<link rel="icon" href="favicon.ico" sizes="48x48">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="manifest" href="site.webmanifest">')
+               .replace('<!--FONTS-->', '<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>\n<style>' + faces + '</style>')
+               .replace('<!--I18N-->', '<script src="assets/i18n.js"></script>'))
+    (OUT/'index.html').write_text(html)
+home()
 
 # ───────── servicios ─────────
 SDET = {
