@@ -149,7 +149,7 @@ FAQ = [
  ('q1','¿Cuánto cuesta una web?','a1','Depende de lo que necesites: cada proyecto es distinto. Escríbeme, cuéntame tu idea y te digo cuánto costaría.'),
  ('q2','¿Cuánto tiempo tarda?','a2','Una web puede estar lista en unos 2 días desde que tengo toda la información.'),
  ('q3','¿Qué tengo que darte?','a3','Toda la información que quieras que salga en tu web: textos, fotos, servicios y datos de contacto. Cuanta más información me des, mejor quedará tu web.'),
- ('q4','¿Tengo que encargarme del dominio y del alojamiento?','a4','No. Me ocupo yo del dominio y de dar de alta la web, y esos gastos están incluidos en la tarifa.'),
+ ('q4','¿Tengo que encargarme del dominio y del alojamiento?','a4','El dominio sigue siendo tuyo: si ya tienes uno, conecto la web a él, sin necesidad de tus datos de pago. Si aún no tienes, te ayudo a registrarlo a tu nombre. El alojamiento corre de mi cuenta y está incluido en la tarifa.'),
  ('q5','¿La web se verá bien en el móvil?','a5','Sí. Cada web se diseña pensando primero en el teléfono, que es desde donde la mayoría de tus clientes la verán.'),
  ('q6','¿En qué idiomas puede estar mi web?','a6','En español, inglés e italiano, o en varios a la vez con un selector de idioma como el de esta web.'),
  ('q7','¿Qué significa que la web se crea con inteligencia artificial?','a7','Uso herramientas de inteligencia artificial para diseñar y programar más rápido. Yo dirijo el proyecto y reviso el resultado, para que la web quede como la necesitas.'),
@@ -180,11 +180,11 @@ home()
 # ───────── servicios ─────────
 SDET = {
  's1': ('Una web con varias secciones que presenta tu empresa: quién eres, qué ofreces y cómo pueden contactarte.','Empresas y profesionales que necesitan una presencia seria y cuidada en internet.',
-        ['Diseño a medida, pensado primero para el móvil','Las secciones que necesites: inicio, servicios, sobre vosotros, contacto…','Botones para llamar, escribir por WhatsApp o enviar un email','Dominio y alta de la web incluidos en la tarifa']),
+        ['Diseño a medida, pensado primero para el móvil','Las secciones que necesites: inicio, servicios, sobre vosotros, contacto…','Botones para llamar, escribir por WhatsApp o enviar un email','Alojamiento incluido y conexión a tu propio dominio']),
  's2': ('Una sola página pensada para un único objetivo: vender un producto, anunciar una campaña o conseguir nuevos clientes.','Lanzamientos, promociones y negocios que quieren empezar con algo sencillo y directo.',
-        ['Un mensaje claro y un único objetivo','Llamadas a la acción siempre a mano','Diseño pensado primero para el móvil','Dominio y alta de la web incluidos en la tarifa']),
+        ['Un mensaje claro y un único objetivo','Llamadas a la acción siempre a mano','Diseño pensado primero para el móvil','Alojamiento incluido y conexión a tu propio dominio']),
  's3': ('Tu web en español, inglés o italiano, con un selector para que cada visitante elija su idioma.','Negocios con clientes de otros países, como los que trabajan con el turismo en la Costa del Sol.',
-        ['Textos adaptados a cada idioma, no traducidos palabra por palabra','Selector de idioma que recuerda la elección del visitante','Diseño pensado primero para el móvil','Dominio y alta de la web incluidos en la tarifa']),
+        ['Textos adaptados a cada idioma, no traducidos palabra por palabra','Selector de idioma que recuerda la elección del visitante','Diseño pensado primero para el móvil','Alojamiento incluido y conexión a tu propio dominio']),
  's4': ('Actualizo tu web actual para que se vea moderna, se entienda mejor y funcione bien en el móvil.','Empresas con una web antigua o que no se ve bien en el teléfono.',
         ['Diseño nuevo a partir de tu contenido actual','Adaptación completa al móvil','Textos y estructura más claros','Publicación incluida en la tarifa']),
 }
@@ -206,7 +206,7 @@ for i,(k,n,_) in enumerate(SERV):
       </div>
     </div>
   </section>'''
-STEPS = [('st1','Me escribes','Me cuentas qué necesitas por WhatsApp, teléfono o email.'),('st2','Me envías la información','Todo lo que quieras que salga en tu web: textos, fotos, servicios y datos.'),('st3','Diseño tu web','Puede estar lista en unos 2 días desde que tengo toda la información.'),('st4','La revisamos juntos','Me dices qué te gusta y qué cambiarías.'),('st5','La publico','Me encargo del dominio y de dar de alta la web.')]
+STEPS = [('st1','Me escribes','Me cuentas qué necesitas por WhatsApp, teléfono o email.'),('st2','Me envías la información','Todo lo que quieras que salga en tu web: textos, fotos, servicios y datos.'),('st3','Diseño tu web','Puede estar lista en unos 2 días desde que tengo toda la información.'),('st4','La revisamos juntos','Me dices qué te gusta y qué cambiarías.'),('st5','La publico','La conecto a tu dominio y la dejo publicada.')]
 steps = ''.join(f'<li data-rv><strong data-i18n="{k}t">{a}</strong><span data-i18n="{k}d">{b}</span></li>' for k,a,b in STEPS)
 page('servicios.html','tServ','Servicios · Escala Web','Webs corporativas, landing pages, webs multilingües y renovación de webs, desde Málaga y a distancia.', f'''
 {page_head('servTitle','Lo que puedo hacer por tu empresa','svcLead','Diseño webs profesionales con ayuda de la inteligencia artificial. Pueden estar listas en unos 2 días desde que tengo toda tu información.')}
