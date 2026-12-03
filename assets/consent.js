@@ -4,7 +4,7 @@
 (function(){
 /* ── settings: paste the values from Google Ads here ── */
 var TAG_ID = 'GTM-KQNTLN8R';  // Google tag of the Google Ads account (from its install screen)
-var SEND_TO = '';             // conversion "Contacto": the send_to value 'AW-123456789/AbCdEf...' from its event snippet
+var SEND_TO = 'AW-18610847158/ZnAoCIqcocQdELb7q6pF';             // conversion "Contacto": the send_to value 'AW-123456789/AbCdEf...' from its event snippet
 var STORE = 'cookie-consent';          // 'granted' | 'denied', remembered for 6 months
 var MAX_AGE = 1000 * 60 * 60 * 24 * 182;
 
@@ -34,6 +34,7 @@ function loadTag(){
   document.head.appendChild(s);
   gtag('js', new Date());
   if (!/^GTM-/.test(TAG_ID)) gtag('config', TAG_ID);
+  if (HAS_CONVERSION) gtag('config', SEND_TO.split('/')[0]);
 }
 
 function read(){
@@ -52,7 +53,7 @@ document.addEventListener('click', function(e){
   var h = a.getAttribute('href');
   var kind = /wa\.me|whatsapp/.test(h) ? 'whatsapp' : /^tel:/.test(h) ? 'telefono' : /^mailto:/.test(h) ? 'email' : null;
   if (!kind) return;
-  gtag('event', 'conversion', { send_to: SEND_TO, event_label: kind });
+  gtag('event', 'conversion', { send_to: SEND_TO, value: 1.0, currency: 'EUR', event_label: kind });
 }, true);
 
 /* ── banner ── */
