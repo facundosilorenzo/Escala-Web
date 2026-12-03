@@ -1,14 +1,15 @@
 /* Escala Web — Google Ads tag with cookie consent (RGPD / LSSI, AEPD guide).
    Nothing from Google loads until the visitor presses "Aceptar".
-   Until ADS_ID is set this file does nothing at all: no banner, no requests. */
+   Until TAG_ID is set this file does nothing at all: no banner, no requests. */
 (function(){
 /* ── settings: paste the values from Google Ads here ── */
-var ADS_ID = 'AW-XXXXXXXXXX';          // Google Ads > Herramientas > Conversiones > etiqueta: "AW-..."
-var CONVERSION_LABEL = 'XXXXXXXXXXX';  // the part after the "/" in send_to: 'AW-.../ESTO'
+var TAG_ID = 'GTM-KQNTLN8R';  // Google tag of the Google Ads account (from its install screen)
+var SEND_TO = '';             // conversion "Contacto": the send_to value 'AW-123456789/AbCdEf...' from its event snippet
 var STORE = 'cookie-consent';          // 'granted' | 'denied', remembered for 6 months
 var MAX_AGE = 1000 * 60 * 60 * 24 * 182;
 
-if (!/^AW-\d+$/.test(ADS_ID)) return;
+if (!/^(GTM|GT|AW|G)-[A-Z0-9]+$/.test(TAG_ID)) return;
+var HAS_CONVERSION = /^AW-\d+\/[\w-]+$/.test(SEND_TO);
 
 var TXT = {
   es: { msg: 'Uso cookies de Google Ads solo para saber si mis anuncios funcionan, contando cuántas personas me escriben desde la web. Puedes aceptarlas o rechazarlas.', ok: 'Aceptar', no: 'Rechazar', more: 'Más información', label: 'Aviso de cookies', link: 'Cookies' },
@@ -28,10 +29,11 @@ function loadTag(){
   if (loaded) return; loaded = true;
   gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'denied' });
   var s = document.createElement('script');
-  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS_ID;
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/' + (/^GTM-/.test(TAG_ID) ? 'gtm.js' : 'gtag/js') + '?id=' + TAG_ID;
   document.head.appendChild(s);
   gtag('js', new Date());
-  gtag('config', ADS_ID);
+  if (!/^GTM-/.test(TAG_ID)) gtag('config', TAG_ID);
 }
 
 function read(){
@@ -46,11 +48,11 @@ function save(c){ try { localStorage.setItem(STORE, JSON.stringify({ c: c, t: Da
 /* ── conversions: a click on WhatsApp, phone or email = a contact ── */
 document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[href]');
-  if (!a || !loaded) return;
+  if (!a || !loaded || !HAS_CONVERSION) return;
   var h = a.getAttribute('href');
   var kind = /wa\.me|whatsapp/.test(h) ? 'whatsapp' : /^tel:/.test(h) ? 'telefono' : /^mailto:/.test(h) ? 'email' : null;
   if (!kind) return;
-  gtag('event', 'conversion', { send_to: ADS_ID + '/' + CONVERSION_LABEL, event_label: kind });
+  gtag('event', 'conversion', { send_to: SEND_TO, event_label: kind });
 }, true);
 
 /* ── banner ── */
