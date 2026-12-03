@@ -66,7 +66,7 @@ def footer():
     <nav class="foot-nav" aria-label="Pie">{links}</nav>
     <div class="foot-row">
       <span>© 2026 Escala Web · Facundo Di Lorenzo · <span data-i18n="footer">Diseño web · Málaga</span></span>
-      <span class="foot-legal"><a href="aviso-legal.html" data-i18n="legalNotice">Aviso legal</a><a href="privacidad.html" data-i18n="privacy">Política de privacidad</a></span>
+      <span class="foot-legal"><a href="aviso-legal.html" data-i18n="legalNotice">Aviso legal</a><a href="privacidad.html" data-i18n="privacy">Política de privacidad</a><span data-cookie-settings hidden></span></span>
     </div>
   </div>
 </footer>'''
@@ -125,6 +125,7 @@ def page(fname, title_key, title_es, desc, body, wa=True):
 {footer()}
 <script src="assets/i18n.js"></script>
 <script src="assets/main.js"></script>
+<script src="assets/consent.js"></script>
 </body>
 </html>
 '''
@@ -177,7 +178,7 @@ def home():
     html = (src.replace('<!--SEO-->', seo_tags('index.html', title, desc))
                .replace('<!--FAVICON-->', '<link rel="icon" href="favicon.ico" sizes="48x48">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="manifest" href="site.webmanifest">')
                .replace('<!--FONTS-->', '<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>\n<style>' + faces + '</style>')
-               .replace('<!--I18N-->', '<script src="assets/i18n.js"></script>'))
+               .replace('<!--I18N-->', '<script src="assets/i18n.js"></script>\n<script src="assets/consent.js"></script>'))
     (OUT/'index.html').write_text(html)
 home()
 
@@ -320,28 +321,28 @@ LEGAL = {
 }
 PRIV = {
 'es': '''<dl class="legal-table"><dt>Responsable</dt><dd>Facundo Di Lorenzo (Escala Web), Málaga, España</dd><dt>Contacto</dt><dd>dilorenzo.facundo19@gmail.com</dd></dl>
-<h2>Qué datos se tratan</h2><p>Esta web no tiene formularios ni pide datos. Solo se tratan los datos que tú decides enviar al escribir por email o WhatsApp o al llamar: tu nombre, tus datos de contacto y la información de tu proyecto.</p>
+<h2>Qué datos se tratan</h2><p>Esta web no tiene formularios ni pide datos. Si aceptas las cookies, Google Ads registra de forma técnica tu visita y si pulsas un botón de contacto (ver «Cookies»). Aparte de eso, solo se tratan los datos que tú decides enviar al escribir por email o WhatsApp o al llamar: tu nombre, tus datos de contacto y la información de tu proyecto.</p>
 <h2>Para qué se usan</h2><p>Para responderte, preparar tu web y mantener el contacto durante el proyecto. La base legal es tu consentimiento al escribir y la aplicación de medidas precontractuales que tú solicitas.</p>
 <h2>Cuánto tiempo se guardan</h2><p>Mientras dure la relación y, después, solo el tiempo que exija la ley.</p>
-<h2>Con quién se comparten</h2><p>Con nadie, salvo los proveedores del canal que elijas para escribir (por ejemplo, WhatsApp o el proveedor de correo), que tratan los datos según sus propias políticas.</p>
-<h2>Cookies y almacenamiento</h2><p>Esta web no usa cookies ni herramientas de analítica. Solo guarda en tu navegador el idioma que eliges, para recordarlo en la siguiente visita. Las tipografías se sirven desde la propia web.</p>
+<h2>Con quién se comparten</h2><p>Con nadie, salvo los proveedores del canal que elijas para escribir (por ejemplo, WhatsApp o el proveedor de correo) y, solo si aceptas las cookies, Google Ads, que mide los contactos que llegan desde un anuncio. Cada uno trata los datos según sus propias políticas.</p>
+<h2 id="cookies">Cookies y almacenamiento</h2><p>Esta web guarda en tu navegador el idioma que eliges y tu respuesta al aviso de cookies, para recordarlos en la siguiente visita. Esto es técnico y no necesita tu permiso.</p><p>Si pulsas «Aceptar» en el aviso, se activan las cookies de Google Ads (Google Ireland Ltd.). Sirven solo para medir si los anuncios de Escala Web funcionan: cuentan cuántas personas que llegan desde un anuncio pulsan después en WhatsApp, el teléfono o el email. No se usan para mostrarte publicidad personalizada. Duran como máximo 90 días. Si pulsas «Rechazar», no se carga nada de Google.</p><p>Puedes cambiar tu decisión cuando quieras con el enlace «Cookies» del pie de página. Las tipografías se sirven desde la propia web.</p>
 <h2>Tus derechos</h2><p>Puedes pedir acceder a tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo o llevarlos a otro servicio escribiendo a dilorenzo.facundo19@gmail.com. Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>''',
 'en': '''<dl class="legal-table"><dt>Controller</dt><dd>Facundo Di Lorenzo (Escala Web), Málaga, Spain</dd><dt>Contact</dt><dd>dilorenzo.facundo19@gmail.com</dd></dl>
-<h2>What data is processed</h2><p>This website has no forms and does not ask for data. Only the data you choose to send when you write by email or WhatsApp or call is processed: your name, your contact details and the information about your project.</p>
+<h2>What data is processed</h2><p>This website has no forms and does not ask for data. If you accept cookies, Google Ads technically records your visit and whether you tap a contact button (see "Cookies"). Apart from that, only the data you choose to send when you write by email or WhatsApp or call is processed: your name, your contact details and the information about your project.</p>
 <h2>What it is used for</h2><p>To reply to you, prepare your website and stay in touch during the project. The legal basis is your consent when you write and pre-contractual steps taken at your request.</p>
 <h2>How long it is kept</h2><p>For as long as the working relationship lasts and, after that, only as long as the law requires.</p>
-<h2>Who it is shared with</h2><p>Nobody, except the providers of the channel you choose to write through (for example WhatsApp or your email provider), which process data under their own policies.</p>
-<h2>Cookies and storage</h2><p>This website uses no cookies or analytics tools. It only stores the language you choose in your browser, to remember it on your next visit. Fonts are served from this website itself.</p>
+<h2>Who it is shared with</h2><p>Nobody, except the providers of the channel you choose to write through (for example WhatsApp or your email provider) and, only if you accept cookies, Google Ads, which measures contacts that come from an ad. Each processes data under its own policies.</p>
+<h2 id="cookies-en">Cookies and storage</h2><p>This website stores the language you choose and your answer to the cookie notice in your browser, to remember them on your next visit. This is technical and does not need your permission.</p><p>If you press "Accept" on the notice, Google Ads cookies (Google Ireland Ltd.) are enabled. They are used only to measure whether Escala Web's ads work: they count how many people who arrive from an ad then tap WhatsApp, the phone number or the email. They are not used to show you personalised advertising. They last 90 days at most. If you press "Reject", nothing from Google is loaded.</p><p>You can change your choice at any time with the "Cookies" link in the footer. Fonts are served from this website itself.</p>
 <h2>Your rights</h2><p>You can ask to access, correct or delete your data, object to or restrict its use, or move it to another service by writing to dilorenzo.facundo19@gmail.com. If you believe your rights have not been respected, you can complain to the Spanish Data Protection Agency (aepd.es).</p>''',
 'it': '''<dl class="legal-table"><dt>Titolare del trattamento</dt><dd>Facundo Di Lorenzo (Escala Web), Málaga, Spagna</dd><dt>Contatto</dt><dd>dilorenzo.facundo19@gmail.com</dd></dl>
-<h2>Quali dati vengono trattati</h2><p>Questo sito non ha moduli e non chiede dati. Vengono trattati solo i dati che decidi di inviare quando scrivi via email o WhatsApp o quando chiami: il tuo nome, i tuoi contatti e le informazioni sul tuo progetto.</p>
+<h2>Quali dati vengono trattati</h2><p>Questo sito non ha moduli e non chiede dati. Se accetti i cookie, Google Ads registra in modo tecnico la tua visita e se tocchi un pulsante di contatto (vedi «Cookie»). Oltre a questo, vengono trattati solo i dati che decidi di inviare quando scrivi via email o WhatsApp o quando chiami: il tuo nome, i tuoi contatti e le informazioni sul tuo progetto.</p>
 <h2>A cosa servono</h2><p>A risponderti, preparare il tuo sito e restare in contatto durante il progetto. La base giuridica è il tuo consenso quando scrivi e le misure precontrattuali che richiedi.</p>
 <h2>Per quanto tempo vengono conservati</h2><p>Per tutta la durata del rapporto e, in seguito, solo per il tempo richiesto dalla legge.</p>
-<h2>Con chi vengono condivisi</h2><p>Con nessuno, tranne i fornitori del canale che scegli per scrivere (per esempio WhatsApp o il tuo provider di posta), che trattano i dati secondo le proprie politiche.</p>
-<h2>Cookie e memorizzazione</h2><p>Questo sito non usa cookie né strumenti di analisi. Salva nel tuo browser solo la lingua che scegli, per ricordarla alla visita successiva. I caratteri tipografici sono serviti dal sito stesso.</p>
+<h2>Con chi vengono condivisi</h2><p>Con nessuno, tranne i fornitori del canale che scegli per scrivere (per esempio WhatsApp o il tuo provider di posta) e, solo se accetti i cookie, Google Ads, che misura i contatti che arrivano da un annuncio. Ognuno tratta i dati secondo le proprie politiche.</p>
+<h2 id="cookies-it">Cookie e memorizzazione</h2><p>Questo sito salva nel tuo browser la lingua che scegli e la tua risposta all'avviso sui cookie, per ricordarle alla visita successiva. Si tratta di dati tecnici che non richiedono il tuo consenso.</p><p>Se premi «Accetta» nell'avviso, si attivano i cookie di Google Ads (Google Ireland Ltd.). Servono solo a misurare se gli annunci di Escala Web funzionano: contano quante persone arrivate da un annuncio toccano poi WhatsApp, il telefono o l'email. Non vengono usati per mostrarti pubblicità personalizzata. Durano al massimo 90 giorni. Se premi «Rifiuta», non viene caricato nulla di Google.</p><p>Puoi cambiare la tua scelta in qualsiasi momento con il link «Cookie» a piè di pagina. I caratteri tipografici sono serviti dal sito stesso.</p>
 <h2>I tuoi diritti</h2><p>Puoi chiedere di accedere ai tuoi dati, correggerli, cancellarli, opporti al loro uso, limitarlo o trasferirli a un altro servizio scrivendo a dilorenzo.facundo19@gmail.com. Se ritieni che i tuoi diritti non siano stati rispettati, puoi presentare reclamo all'Agenzia spagnola per la protezione dei dati (aepd.es).</p>''',
 }
-UPD = {'es':'Última actualización: noviembre de 2026.','en':'Last updated: November 2026.','it':'Ultimo aggiornamento: novembre 2026.'}
+UPD = {'es':'Última actualización: diciembre de 2026.','en':'Last updated: December 2026.','it':'Ultimo aggiornamento: dicembre 2026.'}
 def legal_blocks(d):
     return ''.join(f'<div lang="{l}" data-lang-block="{l}"{"" if l=="es" else " hidden"}>{d[l]}<p class="meta">{UPD[l]}</p></div>' for l in ('es','en','it'))
 page('aviso-legal.html','tLegal','Aviso legal · Escala Web','Aviso legal de Escala Web.', f'''
