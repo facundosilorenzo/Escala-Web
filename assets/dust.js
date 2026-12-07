@@ -6,7 +6,7 @@
    Usage: Dust.snap(elements, swap) -> Promise. `swap()` must change the text. */
 (function(){
 const MAX = matchMedia('(pointer: coarse)').matches ? 9000 : 20000;
-const OUT_MS = 950, IN_MS = 1000, SWEEP = 0.45; // sweep: share of the time the left→right wave takes
+const OUT_MS = 1250, IN_MS = 1300, SWEEP = 0.45; // sweep: share of the time the left→right wave takes
 const easeOut = t => 1 - Math.pow(1 - t, 3);
 const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
 
