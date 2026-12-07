@@ -500,6 +500,7 @@ html[lang="it"] .lang-ind{transform:translateX(200%)}
 <a class="wa-fab" href="https://wa.me/34663625836" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp" data-i18n-label="waBtn"><span class="wa-tip" aria-hidden="true" data-i18n="waBtn">Escríbeme por WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
 <script src="assets/i18n.js"></script>
+<script src="assets/dust.js" defer></script>
 <script src="assets/consent.js"></script>
 <script>
 /* extra copy for this design, merged into the shared dictionary */
@@ -555,52 +556,28 @@ function applyLang(l){
   buildMarquee(); splitWords(); lightWords();
   try{ localStorage.setItem('lang', l) }catch(e){}
 }
-/* language switch: the letters on screen dissolve one by one, then the new language
-   writes itself in the same way. Off-screen text just swaps. */
+/* language switch: the text on screen turns to dust and the dust re-forms the new language
+   (assets/dust.js). Off-screen text just swaps. */
 let switching = false;
 function onScreen(el){
   const r = el.getBoundingClientRect();
   return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && !el.closest('#statement,.marquee,.loader');
 }
-function letters(el){
-  const words = el.textContent.split(/(\s+)/);
-  el.textContent = '';
-  const out = [];
-  words.forEach(w=>{
-    if (!w) return;
-    if (/^\s+$/.test(w)){ el.appendChild(document.createTextNode(w)); return; }
-    const wrap = document.createElement('span'); wrap.style.whiteSpace = 'nowrap';
-    for (const c of w){ const s = document.createElement('span'); s.textContent = c; s.style.display = 'inline-block'; wrap.appendChild(s); out.push(s); }
-    el.appendChild(wrap);
-  });
-  return out;
-}
-function dissolve(els, dir){
-  const ease = 'cubic-bezier(0.23,1,0.32,1)', anims = [];
-  els.forEach((el, k)=>{
-    const ls = letters(el), step = Math.min(14, 260 / Math.max(ls.length, 1));
-    ls.forEach((s, i)=>{
-      const kf = dir === 'out'
-        ? [{opacity:1, filter:'blur(0)', transform:'translateY(0)'}, {opacity:0, filter:'blur(6px)', transform:'translateY(-0.18em)'}]
-        : [{opacity:0, filter:'blur(6px)', transform:'translateY(0.22em)'}, {opacity:1, filter:'blur(0)', transform:'translateY(0)'}];
-      anims.push(s.animate(kf, {duration: dir === 'out' ? 220 : 420, delay: i*step + k*12, easing: dir === 'out' ? 'ease-in' : ease, fill:'both'}).finished);
-    });
-  });
-  return Promise.all(anims);
-}
 function setLang(l){
   if (!T[l] || l===lang || switching) return;
-  if (RM || !document.body.animate){ applyLang(l); return; }
+  const D = window.Dust;
+  if (!D || !document.body.animate){ applyLang(l); return; }
   switching = true;
   const vis = $$('[data-i18n]').filter(onScreen);
   const soft = $$('#statement,.marquee').filter(el=>{ const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
-  soft.forEach(el=>el.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}));
-  dissolve(vis, 'out').then(()=>{
+  soft.forEach(el=>el.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}));
+  const swap = ()=>{
     applyLang(l);
-    soft.forEach(el=>{ el.getAnimations().forEach(a=>a.cancel()); el.animate([{opacity:0},{opacity:1}],{duration:500,easing:'ease-out'}); });
-    const now = vis.filter(el=>el.textContent.trim());
-    return dissolve(now, 'in').then(()=>now.forEach(el=>{ el.textContent = T[lang][el.dataset.i18n] || el.textContent; }));
-  }).finally(()=>{ switching = false; });
+    soft.forEach(el=>{ el.getAnimations().forEach(a=>a.cancel()); el.animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-out'}); });
+  };
+  (RM ? D.fade(vis, swap) : D.snap(vis, swap))
+    .catch(()=>applyLang(l))
+    .finally(()=>{ switching = false; });
 }
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 

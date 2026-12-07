@@ -124,6 +124,7 @@ def page(fname, title_key, title_es, desc, body, wa=True):
 {WA if wa else ''}
 {footer()}
 <script src="assets/i18n.js"></script>
+<script src="assets/dust.js"></script>
 <script src="assets/main.js"></script>
 <script src="assets/consent.js"></script>
 </body>
@@ -178,7 +179,7 @@ def home():
     html = (src.replace('<!--SEO-->', seo_tags('index.html', title, desc))
                .replace('<!--FAVICON-->', '<link rel="icon" href="favicon.ico" sizes="48x48">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="manifest" href="site.webmanifest">')
                .replace('<!--FONTS-->', '<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>\n<style>' + faces + '</style>')
-               .replace('<!--I18N-->', '<script src="assets/i18n.js"></script>\n<script src="assets/consent.js"></script>'))
+               .replace('<!--I18N-->', '<script src="assets/i18n.js"></script>\n<script src="assets/dust.js" defer></script>\n<script src="assets/consent.js"></script>'))
     (OUT/'index.html').write_text(html)
 home()
 
