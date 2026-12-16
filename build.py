@@ -90,7 +90,10 @@ def seo_tags(fname, title_es, desc):
                f'<meta property="og:image:width" content="1200">\n'
                f'<meta property="og:image:height" content="630">\n'
                f'<meta property="og:image:alt" content="Escala Web: tu web profesional, sin complicaciones.">\n'
-               f'<meta name="twitter:card" content="summary_large_image">')
+               f'<meta name="twitter:card" content="summary_large_image">\n'
+               f'<meta name="twitter:title" content="{title_es}">\n'
+               f'<meta name="twitter:description" content="{desc}">\n'
+               f'<meta name="twitter:image" content="{SITE}/og-image.png">')
         if fname == 'index.html':
             seo += '\n<script type="application/ld+json">' + json.dumps(LD, ensure_ascii=False) + '</script>'
     return seo
@@ -174,8 +177,8 @@ def home():
     src = (pathlib.Path(__file__).parent / 'src' / 'home.html').read_text()
     css = (pathlib.Path(__file__).parent / 'assets' / 'styles.css').read_text()
     faces = '\n'.join(l.replace('url(fonts/', 'url(assets/fonts/') for l in css.splitlines() if l.startswith('@font-face'))
-    title = 'Escala Web · Diseño web en Málaga'
-    desc = 'Escala Web: páginas web profesionales en Málaga y a distancia, en español, inglés e italiano.'
+    title = 'Escala Web · Diseño web en Málaga y a distancia'
+    desc = 'Tu web profesional, sin complicaciones: lista en unos 2 días, Hosting incluido, con tu dominio, y en español, inglés e italiano. Entra y cuéntame tu idea.'
     html = (src.replace('<!--SEO-->', seo_tags('index.html', title, desc))
                .replace('<!--FAVICON-->', '<link rel="icon" href="favicon.ico" sizes="48x48">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="manifest" href="site.webmanifest">')
                .replace('<!--FONTS-->', '<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>\n<style>' + faces + '</style>')
